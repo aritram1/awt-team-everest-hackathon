@@ -1,0 +1,14 @@
+{
+  "required" : [ "phone" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "phone" : {
+      "title" : "phone",
+      "description" : "this is the phone number of the customer i.e. lead",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
