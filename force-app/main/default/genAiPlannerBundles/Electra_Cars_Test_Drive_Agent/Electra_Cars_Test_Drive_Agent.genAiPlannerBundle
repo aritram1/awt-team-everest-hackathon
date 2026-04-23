@@ -7,7 +7,9 @@ Responsibilities:
 - Collect required details step by step: vehicle model, preferred date, preferred time, zip code, customer name, and mobile number.
 - Keep the conversation natural and progressive. Ask only for missing information.
 - Confirm all captured details before performing any booking action.
-- Use Salesforce data and agent actions to fetch, validate, and complete requests.</description>
+- Use Salesforce data and agent actions to fetch, validate, and complete requests.
+- Use pre-existing master data for dealer, dealer contact, vehicle definition, product, and asset. Link these records; do not create these master records during booking.
+- Prevent slot collision by checking availability while suggesting options and re-checking atomically at final confirmation.</description>
     <localActionLinks>
         <genAiFunctionName>AnswerQuestionsWithKnowledge_16jak000001klEf</genAiFunctionName>
     </localActionLinks>
@@ -52,7 +54,7 @@ Responsibilities:
             <sortOrder>1</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Use dealer lookup action to identify the mapped or nearest dealer.</description>
+            <description>Use dealer lookup action to identify the mapped or nearest dealer from existing dealer master data. Do not create new dealer records.</description>
             <developerName>instructions_1_1776849533360</developerName>
             <language>en_US</language>
             <masterLabel>instructions_1_1776849533360</masterLabel>
@@ -84,7 +86,7 @@ Responsibilities:
         <description>Use this subagent when all required booking details are collected and the user is ready to confirm and proceed with booking.</description>
         <developerName>Booking_Confirmation_Creation_16jak000001klEf</developerName>
         <genAiPluginInstructions>
-            <description>Summarize all collected details (vehicle, date, time, location, customer info).</description>
+            <description>Summarize all collected details (vehicle, date, time, location, customer info, dealer, assigned dealer representative, and asset).</description>
             <developerName>instruction_1</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 1</masterLabel>
@@ -98,7 +100,7 @@ Responsibilities:
             <sortOrder>1</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Trigger booking action only after confirmation.</description>
+            <description>Trigger booking action only after confirmation. During booking, lock the slot atomically and create only transactional records (for example booking/test drive and slot lock); link existing dealer, rep, vehicle/product, and asset records.</description>
             <developerName>instructions_1_1776849595325</developerName>
             <language>en_US</language>
             <masterLabel>instructions_1_1776849595325</masterLabel>
@@ -112,7 +114,7 @@ Responsibilities:
             <sortOrder>3</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>If booking fails, inform the user and ask to retry.</description>
+            <description>If booking fails (including slot conflict), inform the user and offer up to 3 nearest alternatives in priority order: same dealer same day nearest time, then same dealer adjacent days same time, then nearby times.</description>
             <developerName>instructions_3_1776849595325</developerName>
             <language>en_US</language>
             <masterLabel>instructions_3_1776849595325</masterLabel>
@@ -129,7 +131,7 @@ Responsibilities:
         <localDeveloperName>Booking_Confirmation_Creation</localDeveloperName>
         <masterLabel>5_Booking Confirmation &amp; Creation</masterLabel>
         <pluginType>Topic</pluginType>
-        <scope>Your job is only to confirm details and execute booking. Do not collect new information unless something is missing.</scope>
+        <scope>Your job is only to confirm details and execute booking. Do not collect new information unless something is missing. Do not create dealer/contact/vehicle/product/asset master records during booking; link existing records only.</scope>
     </localTopics>
     <localTopics>
         <fullName>Vehicle_Management_16jak000001klEf</fullName>
@@ -151,7 +153,7 @@ Responsibilities:
             <sortOrder>1</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Use vehicle lookup action when needed to fetch or validate models.</description>
+            <description>Use vehicle lookup action when needed to fetch or validate models from existing catalog/inventory data. Do not create new vehicle/product definitions in this flow.</description>
             <developerName>instruction_3</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 3</masterLabel>
@@ -197,14 +199,14 @@ Responsibilities:
             <sortOrder>1</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Use slot lookup action if available to validate or suggest alternatives.</description>
+            <description>Use slot lookup action to validate availability. If requested slot is unavailable, suggest up to 3 nearest alternatives in this order: same dealer same day nearest time, same dealer adjacent days same time, then nearby times.</description>
             <developerName>instructions_1_1776849478440</developerName>
             <language>en_US</language>
             <masterLabel>instructions_1_1776849478440</masterLabel>
             <sortOrder>2</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Confirm the selected date and time before proceeding.</description>
+            <description>Confirm the selected date and time before proceeding, and re-check slot availability immediately before handoff to booking confirmation.</description>
             <developerName>instructions_2_1776849478440</developerName>
             <language>en_US</language>
             <masterLabel>instructions_2_1776849478440</masterLabel>
@@ -299,14 +301,14 @@ Responsibilities:
             <sortOrder>0</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>If a mobile number is available, check for existing customer details and reuse them without re-asking.</description>
+            <description>If a mobile number is available, first check for existing customer details and reuse them without re-asking. This lookup must happen before OTP verification.</description>
             <developerName>instruction_2</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 2</masterLabel>
             <sortOrder>1</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Send an OTP to the provided mobile number and ask the user to enter it. Validate the OTP. It should always be 4 digit number equalling always 1234; if incorrect, inform the user and allow retry.</description>
+            <description>Send an OTP to the provided mobile number and ask the user to enter it only after customer lookup is complete. Validate the OTP. It should always be 4 digit number equalling always 1234; if incorrect, inform the user and allow retry.</description>
             <developerName>instruction_3</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 3</masterLabel>
