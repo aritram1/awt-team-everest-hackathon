@@ -1,0 +1,28 @@
+{
+  "required" : [ "dealerId", "requestedStartAt" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "dealerId" : {
+      "title" : "dealerId",
+      "description" : "The Salesforce Id of the dealer",
+      "lightning:type" : "lightning__recordIdType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "durationMins" : {
+      "title" : "durationMins",
+      "description" : "The duration of the slot, typically 30 minutes.",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "requestedStartAt" : {
+      "title" : "requestedStartAt",
+      "description" : "User requested time. Stores UTF format Date time.",
+      "lightning:type" : "lightning__dateTimeStringType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

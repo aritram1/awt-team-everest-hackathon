@@ -1,0 +1,14 @@
+{
+  "required" : [ "zipCode" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "zipCode" : {
+      "title" : "zipCode",
+      "description" : "This is the 6 digit numeric zipcode of a place in India",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
