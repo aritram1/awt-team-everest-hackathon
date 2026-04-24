@@ -1,6 +1,56 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>*</members>
+		<name>Bot</name>
+	</types>
+	<types>
+		<members>TE_TestDriveBookingService</members>
+		<members>TE_TestDriveBookingServiceTest</members>
+		<members>DealersByZipService</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Slot__c.Dealer_Account__c</members>
+		<members>Slot__c.Dealer_Contact__c</members>
+		<members>Slot__c.EndAt__c</members>
+		<members>Slot__c.SlotKey__c</members>
+		<members>Slot__c.StartAt__c</members>
+		<members>Slot__c.Status__c</members>
+		<members>Slot__c.TestDrive__c</members>
+		<members>Test_Drive__c.Asset__c</members>
+		<members>Test_Drive__c.Dealer_Account__c</members>
+		<members>Test_Drive__c.Dealer_Contact__c</members>
+		<members>Test_Drive__c.Duration__c</members>
+		<members>Test_Drive__c.Lead__c</members>
+		<members>Test_Drive__c.Mobile_Number__c</members>
+		<members>Test_Drive__c.Model_Interested__c</members>
+		<members>Test_Drive__c.Pincdoe__c</members>
+		<members>Test_Drive__c.Status__c</members>
+		<members>Test_Drive__c.Test_Drive_Date_Time__c</members>
+		<members>Test_Drive__c.Time_Slot__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Slot__c</members>
+		<members>Test_Drive__c</members>
+		<!--
+		<members>Account</members>
+		<members>Asset</members>
+		<members>Contact</members>
+		<members>Lead</members>
+		<members>Product2</members>
+		<members>Vehicle</members>
+		<members>VehicleDefinition</members>
+		-->
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Slot__c</members>
+		<members>Test_Drive__c</members>
+		<name>CustomTab</name>
+	</types>
+	<types>
 		<members>AF_Get_the_Customer_Details</members>
 		<name>GenAiFunction</name>
 	</types>
@@ -9,47 +59,9 @@
 		<name>GenAiPlannerBundle</name>
 	</types>
 	<types>
-		<members>TE_TestDriveBookingService</members>
-		<members>TE_TestDriveBookingServiceTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Lead</members>
-		<members>Account</members>
-		<members>Contact</members>
-		<members>Asset</members>
-		<members>Product2</members>
-		<members>Slots__c</members>
-		<members>Test_Drive__c</members>
-		<name>CustomObject</name>
-	</types>
-	<types>
-		<members>Slots__c.SlotKey__c</members>
-		<members>Slots__c.Status__c</members>
-		<members>Slots__c.Dealer_Account__c</members>
-		<members>Slots__c.Dealer_Contact__c</members>
-		<members>Slots__c.StartAt__c</members>
-		<members>Slots__c.EndAt__c</members>
-		<members>Slots__c.TestDrive__c</members>
-		<members>Test_Drive__c.Dealer_Account__c</members>
-		<members>Test_Drive__c.Dealer_Contact__c</members>
-		<members>Test_Drive__c.Lead__c</members>
-		<members>Test_Drive__c.Test_Drive_Date_Time__c</members>
-		<members>Test_Drive__c.Duration__c</members>
-		<members>Test_Drive__c.Status__c</members>
-		<members>Test_Drive__c.Asset__c</members>
-		<members>Test_Drive__c.Model_Interested__c</members>
-		<members>Test_Drive__c.Pincdoe__c</members>
-		<members>Test_Drive__c.Mobile_Number__c</members>
-		<members>Test_Drive__c.Time_Slot__c</members>
-		<members>Test_Drive__c.Product__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
 		<members>LeadSource</members>
 		<members>LeadStatus</members>
 		<name>StandardValueSet</name>
 	</types>
-    
-	<version>66.0</version>
+	<version>65.0</version>
 </Package>
