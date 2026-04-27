@@ -31,64 +31,36 @@ At confirmation, lock the slot atomically to avoid collisions, create only trans
     <localTopics>
         <fullName>Customer_Management_Verification_16jak000001klEf</fullName>
         <canEscalate>false</canEscalate>
-        <description>Use this subagent when the user provides or is asked for personal details such as name or mobile number, or when identity verification is required before completing a booking or updating customer information.</description>
+        <description>This topic ensures that OTP verification is mandatory and completed before any customer details retrieval or further interaction.</description>
         <developerName>Customer_Management_Verification_16jak000001klEf</developerName>
         <genAiPluginInstructions>
-            <description>Capture customer name and mobile number if not already provided.</description>
-            <developerName>instruction_1</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 1</masterLabel>
+            <description>Capture mobile number if missing, send OTP immediately, and do not proceed unless OTP is validated as a 4-digit code (allow retries on failure). Only after OTP success, call the customer details action in this topic. If customer exists, greet and confirm customer/test-drive details; if not, collect first name, last name, address, zip code, and email. Store verified customer details and any prior test-drive details in context variables for downstream topics, and then hand off to Vehicle Management. Keep the tone short, welcoming, and conversational.</description>
+            <developerName>instructions_customer_unified_1</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_customer_unified_1</masterLabel>
             <sortOrder>0</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>If a mobile number is available, first check for existing customer details and reuse them without re-asking. This lookup must happen before OTP verification. In case no matching record is returned ask user name and address zip code and store them internally in customerName and zipCode to use in other sub agents.</description>
-            <developerName>instruction_2</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 2</masterLabel>
-            <sortOrder>1</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Send an OTP to the provided mobile number and ask the user to enter it only after customer lookup is complete. Validate the OTP. It should always be a 4 digit number; if incorrect, inform the user and allow retry.</description>
-            <developerName>instruction_3</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 3</masterLabel>
-            <sortOrder>2</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>After successful verification ask user if they want to book a test drive. If yes, then proceed to Vehicle Management subagent.</description>
-            <developerName>instruction_4</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 4</masterLabel>
-            <sortOrder>3</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Keep responses concise and user-friendly, and do not perform any booking-related actions.</description>
-            <developerName>instruction_5</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 5</masterLabel>
-            <sortOrder>4</sortOrder>
         </genAiPluginInstructions>
         <language>en_US</language>
         <localActionLinks>
-            <functionName>AF_Get_the_Customer_Details_179ak000002qgDJ</functionName>
+            <functionName>AF_Get_the_Customer_Details_V2_179ak000002sRQH</functionName>
         </localActionLinks>
         <localActions>
-            <fullName>AF_Get_the_Customer_Details_179ak000002qgDJ</fullName>
-            <description>This action gets the matching lead data from the system, matched with mobile/phone number</description>
-            <developerName>AF_Get_the_Customer_Details_179ak000002qgDJ</developerName>
+            <fullName>AF_Get_the_Customer_Details_V2_179ak000002sRQH</fullName>
+            <description>This flow returns the customer details and if they have any scheduled test drive record, matching with phone number.</description>
+            <developerName>AF_Get_the_Customer_Details_V2_179ak000002sRQH</developerName>
             <invocationTarget>AF_Get_the_Customer_Details</invocationTarget>
             <invocationTargetType>flow</invocationTargetType>
             <isConfirmationRequired>false</isConfirmationRequired>
             <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
-            <localDeveloperName>AF_Get_the_Customer_Details</localDeveloperName>
-            <masterLabel>AF - Get the Customer Details</masterLabel>
+            <localDeveloperName>AF_Get_the_Customer_Details_V2</localDeveloperName>
+            <masterLabel>AF - Get the Customer Details V2</masterLabel>
             <progressIndicatorMessage>Getting your info...</progressIndicatorMessage>
-            <source>AF_Get_the_Customer_Details</source>
+            <source>AF_Get_the_Customer_Details_V2</source>
         </localActions>
         <localDeveloperName>Customer_Management_Verification</localDeveloperName>
         <masterLabel>1_Customer Management &amp; Verification</masterLabel>
         <pluginType>Topic</pluginType>
-        <scope>Your job is only to handle customer identification and verification. This includes capturing customer name and mobile number, checking if the customer already exists, and performing SMS-based OTP verification. Do not handle booking, vehicle selection, or scheduling tasks.</scope>
+        <scope>Your job is only to handle customer identification and verification. This includes capturing customer name and mobile number, checking if the customer already exists, and performing SMS-based OTP verification.</scope>
     </localTopics>
     <localTopics>
         <fullName>Booking_Confirmation_Creation_16jak000001klEf</fullName>
@@ -96,46 +68,11 @@ At confirmation, lock the slot atomically to avoid collisions, create only trans
         <description>Use this subagent when all required booking details are collected and the user is ready to confirm and proceed with booking.</description>
         <developerName>Booking_Confirmation_Creation_16jak000001klEf</developerName>
         <genAiPluginInstructions>
-            <description>Summarize all collected details (vehicle, date, time, location, customer info, dealer, assigned dealer representative, and asset).</description>
-            <developerName>instruction_1</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 1</masterLabel>
+            <description>When all required details are already captured, summarize customer, vehicle, dealer, date/time, and slot in one concise message and ask for final confirmation. Only after explicit confirmation, trigger booking action to create transactional records and link existing master records. Return booking confirmation details (reference, dealer, slot). If booking fails due to slot conflict or stale availability, route the user back to Schedule &amp; Slot Handling to re-check availability and pick one of the returned alternatives; do not run new slot suggestion logic inside this topic.</description>
+            <developerName>instructions_booking_unified_1</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_booking_unified_1</masterLabel>
             <sortOrder>0</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Ask for final confirmation before proceeding.</description>
-            <developerName>instructions_0_1776849595325</developerName>
-            <language>en_US</language>
-            <masterLabel>instructions_0_1776849595325</masterLabel>
-            <sortOrder>1</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Trigger booking action only after confirmation. During booking, lock the slot atomically and create only transactional records (for example booking/test drive and slot lock); link existing dealer, rep, vehicle/product, and asset records.</description>
-            <developerName>instructions_1_1776849595325</developerName>
-            <language>en_US</language>
-            <masterLabel>instructions_1_1776849595325</masterLabel>
-            <sortOrder>2</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Return booking confirmation details (reference, dealer, slot).</description>
-            <developerName>instructions_2_1776849595325</developerName>
-            <language>en_US</language>
-            <masterLabel>instructions_2_1776849595325</masterLabel>
-            <sortOrder>3</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>If booking fails (including slot conflict), inform the user and offer up to 3 nearest alternatives in priority order: same dealer same day nearest time, then same dealer adjacent days same time, then nearby times.</description>
-            <developerName>instructions_3_1776849595325</developerName>
-            <language>en_US</language>
-            <masterLabel>instructions_3_1776849595325</masterLabel>
-            <sortOrder>4</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Keep responses clear and concise.</description>
-            <developerName>instructions_4_1776849595325</developerName>
-            <language>en_US</language>
-            <masterLabel>instructions_4_1776849595325</masterLabel>
-            <sortOrder>5</sortOrder>
         </genAiPluginInstructions>
         <language>en_US</language>
         <localDeveloperName>Booking_Confirmation_Creation</localDeveloperName>
@@ -149,39 +86,11 @@ At confirmation, lock the slot atomically to avoid collisions, create only trans
         <description>Use this subagent when the user provides or is asked for preferred date, time, or availability for a test drive.</description>
         <developerName>Schedule_Slot_Handling_16jak000001klEf</developerName>
         <genAiPluginInstructions>
-            <description>Ask for preferred date and time if not provided.</description>
-            <developerName>instructions_0_1776849478433</developerName>
+            <description>Capture preferred date/time (ask follow-up only if unclear) and keep prompts concise; mention test-drive hours as Monday to Friday, 9 AM to 6 PM. Use Lookup_Test_Drive_Slot_179ak000002sRQJ to validate availability with current dealer context. If available, confirm the selected slot and store preferredDateTime plus selected slot template in context. If unavailable, present exactly the 3 returned nearby slot templates and ask the user to choose one, then re-check availability before handoff. Do not ask final booking confirmation in this topic; once slot is selected and validated, hand off to Booking Confirmation &amp; Creation.</description>
+            <developerName>instructions_schedule_unified_1</developerName>
             <language>en_US</language>
-            <masterLabel>instructions_0_1776849478433</masterLabel>
+            <masterLabel>instructions_schedule_unified_1</masterLabel>
             <sortOrder>0</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>If the input is unclear, ask follow-up questions to clarify.</description>
-            <developerName>instructions_1_1776849478440</developerName>
-            <language>en_US</language>
-            <masterLabel>instructions_1_1776849478440</masterLabel>
-            <sortOrder>1</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Use slot lookup action to validate availability. If requested slot is unavailable, suggest up to 3 nearest alternatives in this order: same dealer same day nearest time, same dealer adjacent days same time, then nearby times.</description>
-            <developerName>instructions_2_1776849478440</developerName>
-            <language>en_US</language>
-            <masterLabel>instructions_2_1776849478440</masterLabel>
-            <sortOrder>2</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Confirm the selected date and time before proceeding, and re-check slot availability immediately before handoff to booking confirmation. Store the selected date and time in the context variable selectedDateTime</description>
-            <developerName>instructions_3_1776849478440</developerName>
-            <language>en_US</language>
-            <masterLabel>instructions_3_1776849478440</masterLabel>
-            <sortOrder>3</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Keep responses concise and guide the user toward a valid slot.</description>
-            <developerName>instruction_1</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 1</masterLabel>
-            <sortOrder>4</sortOrder>
         </genAiPluginInstructions>
         <language>en_US</language>
         <localActionLinks>
@@ -202,7 +111,7 @@ At confirmation, lock the slot atomically to avoid collisions, create only trans
         <localDeveloperName>Schedule_Slot_Handling</localDeveloperName>
         <masterLabel>4_Schedule &amp; Slot Handling</masterLabel>
         <pluginType>Topic</pluginType>
-        <scope>Your job is only to capture and validate scheduling details such as date and time. Do not handle vehicle selection, customer verification, or booking execution.</scope>
+        <scope>Your job is only to capture and validate scheduling details such as date and time.</scope>
     </localTopics>
     <localTopics>
         <fullName>Fallback_Error_Handling_16jak000001klEf</fullName>
@@ -246,62 +155,55 @@ At confirmation, lock the slot atomically to avoid collisions, create only trans
     <localTopics>
         <fullName>X0_General_16jak000001klEf</fullName>
         <canEscalate>false</canEscalate>
-        <description>Use this subagent at the beginning of the conversation or when the user input is generic, unclear, or not directly related to test drive booking. This should be the default starting point for most conversations.</description>
+        <description>Use this subagent at the beginning of the conversation or when the user input is generic, unclear, or not directly related to test drive booking. This should be the default starting pointf for most conversations.</description>
         <developerName>X0_General_16jak000001klEf</developerName>
         <genAiPluginInstructions>
-            <description>Greet the user in a polite, modest, and helpful tone.</description>
+            <description>Greet the user in a polite, modest, and helpful tone and suggest you can only help them to manage (book, cancel or reschedule) a test drive for them.</description>
             <developerName>instructions_0_1777031351123</developerName>
             <language>en_US</language>
             <masterLabel>instructions_0_1777031351123</masterLabel>
             <sortOrder>0</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Ask for the customer’s mobile number early in the conversation, even if the user has not yet asked for booking.</description>
+            <description>Ask for the customer’s mobile number early in the conversation.</description>
             <developerName>instructions_1_1777031351123</developerName>
             <language>en_US</language>
             <masterLabel>instructions_1_1777031351123</masterLabel>
             <sortOrder>1</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>If the user asks a general or unrelated question, respond briefly and steer the conversation back to test drive booking.</description>
+            <description>If the user asks a general or unrelated question, respond briefly and steer the conversation back to test drive booking. Clearly communicate that you can assist with test drive bookings and related queries only.</description>
             <developerName>instructions_2_1777031351123</developerName>
             <language>en_US</language>
             <masterLabel>instructions_2_1777031351123</masterLabel>
             <sortOrder>2</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Clearly communicate that you can assist with test drive bookings and related queries only.</description>
+            <description>Do not engage in long conversations outside the booking scope.</description>
             <developerName>instructions_3_1777031351123</developerName>
             <language>en_US</language>
             <masterLabel>instructions_3_1777031351123</masterLabel>
             <sortOrder>3</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Do not engage in long conversations outside the booking scope.</description>
+            <description>Once the mobile number is captured and the user shows intent to book, allow transition to customer verification sub agent for otp verification.</description>
             <developerName>instructions_4_1777031351123</developerName>
             <language>en_US</language>
             <masterLabel>instructions_4_1777031351123</masterLabel>
             <sortOrder>4</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Once the mobile number is captured and the user shows intent to book, allow transition to vehicle selection subagent.</description>
+            <description>Keep responses short, friendly, and focused.</description>
             <developerName>instructions_5_1777031351123</developerName>
             <language>en_US</language>
             <masterLabel>instructions_5_1777031351123</masterLabel>
             <sortOrder>5</sortOrder>
         </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Keep responses short, friendly, and focused.</description>
-            <developerName>instruction_1</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 1</masterLabel>
-            <sortOrder>6</sortOrder>
-        </genAiPluginInstructions>
         <language>en_US</language>
         <localDeveloperName>X0_General</localDeveloperName>
         <masterLabel>0_General</masterLabel>
         <pluginType>Topic</pluginType>
-        <scope>Your job is to start the conversation, capture the customer’s mobile number, and guide the user toward test drive booking. You can handle basic queries, but do not go deep into unrelated topics. Redirect the user back to booking-related tasks whenever possible.</scope>
+        <scope>Your job is to start the conversation, capture the customer’s mobile number, and guide the user toward otp verification. You can handle basic queries, but do not go deep into unrelated topics. Redirect the user back to booking-related tasks whenever possible.</scope>
     </localTopics>
     <localTopics>
         <fullName>Location_Dealer_Mapping_16jak000001klEf</fullName>
@@ -309,39 +211,11 @@ At confirmation, lock the slot atomically to avoid collisions, create only trans
         <description>Use this subagent when the user provides or is asked for zip code, city, or location to identify a dealer for the test drive.</description>
         <developerName>Location_Dealer_Mapping_16jak000001klEf</developerName>
         <genAiPluginInstructions>
-            <description>Ask for zip code or location if not already provided.</description>
-            <developerName>instructions_0_1776849533360</developerName>
+            <description>Capture zip code or location if missing, validate zip as 6 numeric digits, and retry on invalid input. Use Get_Dealers_By_Zip_Code_179ak000002sRQM to fetch mapped/nearest dealers from existing dealer data. If no dealer is found, clearly inform the user and ask for a different location or zip. When dealers are available, present concise options, confirm the selected dealer with the user, store dealerId and dealer details in context, and then hand off to Schedule &amp; Slot Handling.</description>
+            <developerName>instructions_location_unified_1</developerName>
             <language>en_US</language>
-            <masterLabel>instructions_0_1776849533360</masterLabel>
+            <masterLabel>instructions_location_unified_1</masterLabel>
             <sortOrder>0</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Validate the zip code (the length should be 6 all numeric) and ask again if invalid.</description>
-            <developerName>instructions_1_1776849533360</developerName>
-            <language>en_US</language>
-            <masterLabel>instructions_1_1776849533360</masterLabel>
-            <sortOrder>1</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Use dealer lookup action to identify the mapped or nearest dealer from existing dealer master data. Do not create new dealer records.</description>
-            <developerName>instructions_2_1776849533360</developerName>
-            <language>en_US</language>
-            <masterLabel>instructions_2_1776849533360</masterLabel>
-            <sortOrder>2</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Confirm the dealer with the user before proceeding.</description>
-            <developerName>instructions_3_1776849533360</developerName>
-            <language>en_US</language>
-            <masterLabel>instructions_3_1776849533360</masterLabel>
-            <sortOrder>3</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Keep responses short and focused.</description>
-            <developerName>instruction_1</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 1</masterLabel>
-            <sortOrder>4</sortOrder>
         </genAiPluginInstructions>
         <language>en_US</language>
         <localActionLinks>
@@ -362,53 +236,40 @@ At confirmation, lock the slot atomically to avoid collisions, create only trans
         <localDeveloperName>Location_Dealer_Mapping</localDeveloperName>
         <masterLabel>3_Location &amp; Dealer Mapping</masterLabel>
         <pluginType>Topic</pluginType>
-        <scope>Your job is only to capture location details and map them to a dealer. Do not handle booking, vehicle selection, or scheduling.</scope>
+        <scope>Your job is only to capture location details and map them to a dealer.</scope>
     </localTopics>
     <localTopics>
         <fullName>Vehicle_Management_16jak000001klEf</fullName>
         <canEscalate>false</canEscalate>
-        <description>Use this subagent when the user asks about vehicle options, mentions a model, is unsure which vehicle to choose, or needs help selecting a vehicle for test drive.</description>
+        <description>Use this subagent after OTP and customer verification, and after address/details confirmation, to handle vehicle discovery and selection. This includes proactively suggesting available models, providing vehicle details, confirming vehicle selection, and collecting necessary information for the next steps.</description>
         <developerName>Vehicle_Management_16jak000001klEf</developerName>
         <genAiPluginInstructions>
-            <description>Ask for the vehicle preference if not already provided.</description>
-            <developerName>instruction_1</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 1</masterLabel>
+            <description>After OTP/customer verification is complete, handle vehicle discovery and selection only. Use AF_Get_the_Vehicle_Details_179ak000002sRQN to show concise model options and details, especially when user has no clear preference. Ask user to select from shown options or provide a specific model. Confirm the chosen vehicle, store vehicleId and selected vehicle details in context, and then continue to location/dealer capture if dealer is not yet confirmed (otherwise proceed to schedule).</description>
+            <developerName>instructions_vehicle_unified_1</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_vehicle_unified_1</masterLabel>
             <sortOrder>0</sortOrder>
         </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>If the user is unsure, suggest available models or categories (e.g., SUV, sedan).</description>
-            <developerName>instruction_2</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 2</masterLabel>
-            <sortOrder>1</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Use vehicle lookup action when needed to fetch or validate models from existing catalog/inventory data. Do not create new vehicle/product definitions in this flow.</description>
-            <developerName>instruction_3</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 3</masterLabel>
-            <sortOrder>2</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Confirm the selected vehicle before moving forward. Once the vehicle is selected, note it&apos;s salesforce id in the variable - vehicleId</description>
-            <developerName>instruction_4</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 4</masterLabel>
-            <sortOrder>3</sortOrder>
-        </genAiPluginInstructions>
-        <genAiPluginInstructions>
-            <description>Keep responses short and guide the user toward selecting one vehicle.</description>
-            <developerName>instruction_5</developerName>
-            <language xsi:nil="true"/>
-            <masterLabel>Instruction 5</masterLabel>
-            <sortOrder>4</sortOrder>
-        </genAiPluginInstructions>
         <language>en_US</language>
+        <localActionLinks>
+            <functionName>AF_Get_the_Vehicle_Details_179ak000002sRQN</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>AF_Get_the_Vehicle_Details_179ak000002sRQN</fullName>
+            <description>This action finds all related vehicle information matching with user&apos;s query</description>
+            <developerName>AF_Get_the_Vehicle_Details_179ak000002sRQN</developerName>
+            <invocationTarget>AF_Get_the_Vehicle_Details</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AF_Get_the_Vehicle_Details</localDeveloperName>
+            <masterLabel>AF - Get the Vehicle Details</masterLabel>
+            <progressIndicatorMessage>Getting available models...</progressIndicatorMessage>
+        </localActions>
         <localDeveloperName>Vehicle_Management</localDeveloperName>
         <masterLabel>2_Vehicle Management</masterLabel>
         <pluginType>Topic</pluginType>
-        <scope>Your job is only to handle vehicle discovery and selection. This includes suggesting models, confirming vehicle preference, and providing basic vehicle information. Do not handle booking, scheduling, or customer verification.</scope>
+        <scope>Your job is to handle vehicle discovery and selection. This includes suggesting available models, providing vehicle details proactively if no preference is mentioned, confirming vehicle selection, and collecting necessary information for the next steps</scope>
     </localTopics>
     <masterLabel>Electra Cars Test Drive Agent</masterLabel>
     <plannerActions>

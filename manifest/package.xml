@@ -51,7 +51,8 @@
 		<name>CustomTab</name>
 	</types>
 	<types>
-		<members>AF_Get_the_Customer_Details</members>
+		<!-- <members>AF_Get_the_Customer_Details</members> -->
+		<members>*</members>
 		<name>GenAiFunction</name>
 	</types>
 	<types>

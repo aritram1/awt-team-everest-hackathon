@@ -1,0 +1,14 @@
+{
+  "required" : [ "vehicleModelName" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "vehicleModelName" : {
+      "title" : "vehicleModelName",
+      "description" : "This variable is used to store vehicle/model name.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

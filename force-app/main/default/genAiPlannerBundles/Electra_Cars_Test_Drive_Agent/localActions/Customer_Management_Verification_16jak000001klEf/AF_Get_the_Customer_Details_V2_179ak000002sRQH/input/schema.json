@@ -1,0 +1,15 @@
+{
+  "required" : [ "phone" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "phone" : {
+      "title" : "phone",
+      "description" : "this is the mobile/phone number. it should contain only 10 digits and no special character.\n",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}
