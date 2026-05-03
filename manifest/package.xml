@@ -34,7 +34,6 @@
 	<types>
 		<members>Slot__c</members>
 		<members>Test_Drive__c</members>
-		<!--
 		<members>Account</members>
 		<members>Asset</members>
 		<members>Contact</members>
@@ -42,7 +41,6 @@
 		<members>Product2</members>
 		<members>Vehicle</members>
 		<members>VehicleDefinition</members>
-		-->
 		<name>CustomObject</name>
 	</types>
 	<types>
@@ -51,7 +49,6 @@
 		<name>CustomTab</name>
 	</types>
 	<types>
-		<!-- <members>AF_Get_the_Customer_Details</members> -->
 		<members>*</members>
 		<name>GenAiFunction</name>
 	</types>

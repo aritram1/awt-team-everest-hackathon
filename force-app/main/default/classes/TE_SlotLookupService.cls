@@ -134,11 +134,11 @@ public with sharing class TE_SlotLookupService {
     private static Id findTechnicianContactId(Id dealerId) {
         ensureReadableAccess();
         List<Contact> contacts = [
-            SELECT Id
+            SELECT Id, LastModifiedDate
             FROM Contact
             WHERE AccountId = :dealerId
               AND Title = 'Technician'
-            ORDER BY CreatedDate
+            ORDER BY LastModifiedDate
             LIMIT 1
         ];
         return contacts.isEmpty() ? null : contacts[0].Id;

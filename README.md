@@ -1,18 +1,39 @@
-# Salesforce DX Project: Next Steps
+# 🚗 Electra Cars EV — Test Drive Booking Agent
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+This project showcases a conversational test drive booking solution built for **Electra Cars EV** using Salesforce. The goal is to replace long, static forms with a guided, step-by-step interaction that feels simple for the user and structured for the system.
 
-## How Do You Plan to Deploy Your Changes?
+## 🔹 What This Solution Does
 
-Do you want to deploy a set of changes, or create a self-contained application? Choose a [development model](https://developer.salesforce.com/tools/vscode/en/user-guide/development-models).
+The agent captures user inputs progressively instead of asking everything upfront. It collects:
+- Phone number (mandatory starting point)
+- Vehicle preference
+- Preferred date and time
+- Zip code for dealer identification
 
-## Configure Your Salesforce DX Project
+Once all details are captured and validated, the system creates a test drive booking and assigns it to the appropriate dealer.
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
+## 🔹 Core Components Used
 
-## Read All About It
+- **Lead / Contact** → Stores customer details  
+- **Product2 & Vehicle Definition** → Manages vehicle options  
+- **ServiceAppointment** → Represents the test drive booking  
+- **WorkType (“Test Drive”)** → Defines duration and structure  
+- **Service Territory / Zip Mapping** → Handles dealer assignment  
 
-- [Salesforce Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
+## 🔹 How It Works
+
+1. User interacts with the agent  
+2. Agent captures only missing inputs step by step  
+3. Inputs are validated for completeness and format  
+4. OTP verification ensures authenticity  
+5. Dealer is identified using zip-based logic  
+6. ServiceAppointment is created and assigned  
+7. Booking confirmation is shared with the user  
+
+## 🔹 Why This Design Works
+
+- Reduces user effort by avoiding long forms  
+- Ensures clean and complete data capture  
+- Uses standard Salesforce objects for scalability  
+- Automates dealer assignment and booking  
+- Keeps the architecture simple and maintainable  
