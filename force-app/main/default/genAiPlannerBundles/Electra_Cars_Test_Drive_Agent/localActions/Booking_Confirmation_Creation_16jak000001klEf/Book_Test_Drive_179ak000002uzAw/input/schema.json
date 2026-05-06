@@ -1,0 +1,56 @@
+{
+  "required" : [ "dealerId", "leadId", "productId", "repContactId", "testDriveDateTime", "vehicleName" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "dealerId" : {
+      "title" : "dealerId",
+      "description" : "the salesforce id of the dealer",
+      "lightning:type" : "lightning__recordIdType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "durationMins" : {
+      "title" : "durationMins",
+      "description" : "duration of the drive usually 30 mins",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "leadId" : {
+      "title" : "leadId",
+      "description" : "the salesforce id of the lead who is the customer",
+      "lightning:type" : "lightning__recordIdType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "productId" : {
+      "title" : "productId",
+      "description" : "the salesforce id of the product",
+      "lightning:type" : "lightning__recordIdType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "repContactId" : {
+      "title" : "repContactId",
+      "description" : "the salesforce id of the technician",
+      "lightning:type" : "lightning__recordIdType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "testDriveDateTime" : {
+      "title" : "testDriveDateTime",
+      "description" : "Preferred Date and Time",
+      "lightning:type" : "lightning__dateTimeStringType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "vehicleName" : {
+      "title" : "vehicleName",
+      "description" : "The vehicle user is interested in.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

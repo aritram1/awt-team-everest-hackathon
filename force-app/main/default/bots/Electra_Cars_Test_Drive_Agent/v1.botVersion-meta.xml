@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BotVersion xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>v1</fullName>
+    <articleAnswersGPTEnabled>false</articleAnswersGPTEnabled>
+    <botDialogs>
+        <botSteps>
+            <botMessages>
+                <message>Hi, I&apos;m the AI service assistant from Electra Cars. I can help you in booking a test drive.</message>
+                <messageIdentifier>b88a7a96-767f-430e-9e0b-d80753f7032b</messageIdentifier>
+            </botMessages>
+            <stepIdentifier>30c846d8-4a1c-43f5-bb06-d4b46a3a6d68</stepIdentifier>
+            <type>Message</type>
+        </botSteps>
+        <botSteps>
+            <stepIdentifier>be908bbb-f676-41d8-986e-06304f6a1f32</stepIdentifier>
+            <type>Wait</type>
+        </botSteps>
+        <developerName>Welcome</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
+        <label>Hi! I&apos;m your helpful bot.</label>
+        <showInFooterMenu>false</showInFooterMenu>
+    </botDialogs>
+    <botDialogs>
+        <botSteps>
+            <botMessages>
+                <message>Sorry, it looks like something has gone wrong. Please try again.</message>
+                <messageIdentifier>2381e1c4-6059-4041-9646-1f7a109806dc</messageIdentifier>
+            </botMessages>
+            <stepIdentifier>2fe909db-5f11-4302-8269-d7358464d4da</stepIdentifier>
+            <type>Message</type>
+        </botSteps>
+        <botSteps>
+            <stepIdentifier>e20fd449-53dc-4b05-8fd6-00bfe1ea07bc</stepIdentifier>
+            <type>Wait</type>
+        </botSteps>
+        <developerName>Error_Handling</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
+        <label>Unfortunately, a system error occurred. Let us start again.</label>
+        <showInFooterMenu>false</showInFooterMenu>
+    </botDialogs>
+    <botDialogs>
+        <botSteps>
+            <botMessages>
+                <message>One moment while I connect you to the next available service representative.</message>
+                <messageIdentifier>f916d82e-2f89-4c5e-91d7-5a5f8a1f3c10</messageIdentifier>
+            </botMessages>
+            <stepIdentifier>96af4e01-ba40-4d40-9bfd-a15295c2e4f7</stepIdentifier>
+            <type>Message</type>
+        </botSteps>
+        <botSteps>
+            <conversationSystemMessage>
+                <type>Transfer</type>
+            </conversationSystemMessage>
+            <stepIdentifier>f2ddf200-9e56-410b-b916-3fe6836c3900</stepIdentifier>
+            <type>SystemMessage</type>
+        </botSteps>
+        <developerName>Transfer_To_Agent</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
+        <label>Transfer To Agent</label>
+        <showInFooterMenu>false</showInFooterMenu>
+    </botDialogs>
+    <citationsEnabled>false</citationsEnabled>
+    <company>Electra Cars</company>
+    <conversationDefinitionPlanners>
+        <genAiPlannerName>Electra_Cars_Test_Drive_Agent</genAiPlannerName>
+    </conversationDefinitionPlanners>
+    <conversationVariables>
+        <dataType>Boolean</dataType>
+        <description>Stores a boolean value that indicates whether the customer OTP code is verified.</description>
+        <developerName>isVerified</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>isVerified</label>
+        <visibility>External</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Stores the Salesforce lead ID.</description>
+        <developerName>customerId</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>customerId</label>
+        <visibility>External</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Stores the authentication key that&apos;s used to generate the verification code.</description>
+        <developerName>authenticationKey</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>authenticationKey</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>This variable is used to store the preferred time / slot for booking test drive.</description>
+        <developerName>preferredTime</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>preferredTime</label>
+        <visibility>External</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>This variable is used to store the zipcode.</description>
+        <developerName>zipCode</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>zipCode</label>
+        <visibility>External</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>This variable stores the dealer name.</description>
+        <developerName>dealerName</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>dealerName</label>
+        <visibility>External</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>This variable stores the customer&apos;s name who is interested in booking the test drive.</description>
+        <developerName>customerName</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>customerName</label>
+        <visibility>External</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>This variable stores the mobile number.</description>
+        <developerName>mobileNumber</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>mobileNumber</label>
+        <visibility>External</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Boolean</dataType>
+        <description>This variable is used for tracking if the otp is verified</description>
+        <developerName>otpVerified</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>otpVerified</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>This variable is to store the booking reference.</description>
+        <developerName>bookingReference</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>bookingReference</label>
+        <visibility>External</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>This variable stores the preferred Date for the test drive bookings.</description>
+        <developerName>preferredDate</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>preferredDate</label>
+        <visibility>External</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Stores the salesforce 18 digit Id of the selected vehicle.</description>
+        <developerName>vehicleId</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>vehicleId</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Boolean</dataType>
+        <description>This variable stores if the lead record is exists or not. Based on that lead can be created later during booking.</description>
+        <developerName>existingLead</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>existingLead</label>
+        <visibility>External</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>This variable is used to store vehicle/model name.</description>
+        <developerName>vehicleModelName</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>vehicleModelName</label>
+        <visibility>External</visibility>
+    </conversationVariables>
+    <defaultStdObjForContactIdFltrEnabled>false</defaultStdObjForContactIdFltrEnabled>
+    <entryDialog>Welcome</entryDialog>
+    <intentDisambiguationEnabled>false</intentDisambiguationEnabled>
+    <intentV3Enabled>false</intentV3Enabled>
+    <isScriptCompatibleAgent>false</isScriptCompatibleAgent>
+    <knowledgeActionEnabled>false</knowledgeActionEnabled>
+    <knowledgeFallbackEnabled>false</knowledgeFallbackEnabled>
+    <role>An AI customer service agent whose job is to help customers with test drive booking.</role>
+    <smallTalkEnabled>false</smallTalkEnabled>
+    <staticPromptsEnabled>false</staticPromptsEnabled>
+    <stopRecPrompts>false</stopRecPrompts>
+    <stopWelcomePrompts>false</stopWelcomePrompts>
+    <surfacesEnabled>false</surfacesEnabled>
+    <toneType>Casual</toneType>
+</BotVersion>

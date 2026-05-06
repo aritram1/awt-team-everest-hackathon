@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <attributeMappings>
+        <attributeName>Booking_Confirmation_Creation_16jak000001klEf.Book_Test_Drive_179ak000002uzAw.input_leadId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>customerId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>Booking_Confirmation_Creation_16jak000001klEf.Book_Test_Drive_179ak000002uzAw.input_vehicleName</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>vehicleModelName</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>Location_Dealer_Mapping_16jak000001klEf.Get_Dealers_By_Zip_Code_179ak000002uzB0.input_zipCode</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>zipCode</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
     <description>You are the Electra Cars Test Drive Agent.
 Help users book, reschedule, or inquire about test drives with a short, guided conversation that asks only for missing details.
 Lookup customer details first, verify identity, map dealer and slot options, and confirm before booking.
@@ -31,10 +49,10 @@ At confirmation, lock the slot atomically to avoid collisions, create only trans
     <localTopics>
         <fullName>Location_Dealer_Mapping_16jak000001klEf</fullName>
         <canEscalate>false</canEscalate>
-        <description>Use this subagent when the user provides or is asked for zip code, city, or location to identify a dealer for the test drive.</description>
+        <description>Use this subagent when the user provides or is asked for zip code, city, or location to identify a dealer for the test drive. the zip code looks like a 6 digit numeric code for India.</description>
         <developerName>Location_Dealer_Mapping_16jak000001klEf</developerName>
         <genAiPluginInstructions>
-            <description>Capture zip code or location if missing, validate zip as 6 numeric digits, and retry on invalid input. Use Get_Dealers_By_Zip_Code_179ak000002sRQM to fetch mapped/nearest dealers from existing dealer data. If no dealer is found, clearly inform the user and ask for a different location or zip. When dealers are available, present concise options, confirm the selected dealer with the user, store dealerId and dealer details in context, and then hand off to Schedule &amp; Slot Handling.</description>
+            <description>Capture zip code or location if missing, validate zip as 6 numeric digits, and retry on invalid input. Use Get Dealers by Zip code action to fetch mapped/nearest dealers from existing dealer data. If no dealer is found, clearly inform the user and ask for a different location or zip. When dealers are available, present concise options, confirm the selected dealer with the user, store dealerId and dealer details in context, and then hand off to Schedule &amp; Slot Handling.</description>
             <developerName>instructions_0_1777343985811</developerName>
             <language>en_US</language>
             <masterLabel>instructions_0_1777343985811</masterLabel>
@@ -44,18 +62,18 @@ At confirmation, lock the slot atomically to avoid collisions, create only trans
             <description>Identify and extract the location from the user’s input.
    - The location can be a zip code, city name, area, or full address.
    - Examples: &quot;560035&quot;, &quot;Bangalore&quot;, &quot;Sarjapur&quot;</description>
-            <developerName>instructions_location_unified_1</developerName>
+            <developerName>instructions_0_1777344225556</developerName>
             <language>en_US</language>
-            <masterLabel>instructions_location_unified_1</masterLabel>
+            <masterLabel>instructions_0_1777344225556</masterLabel>
             <sortOrder>1</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
             <description>If a location is found:
    - Call the action &quot;Get Dealers via Apex&quot;
    - Pass the extracted value into the &quot;location&quot; parameter</description>
-            <developerName>instructions_0_1777344225556</developerName>
+            <developerName>instructions_1_1777344225556</developerName>
             <language>en_US</language>
-            <masterLabel>instructions_0_1777344225556</masterLabel>
+            <masterLabel>instructions_1_1777344225556</masterLabel>
             <sortOrder>2</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
@@ -65,35 +83,35 @@ At confirmation, lock the slot atomically to avoid collisions, create only trans
      &quot;Here are some dealers near you:
       1. Dealer Name – Address – Phone
       2. Dealer Name – Address – Phone&quot;</description>
-            <developerName>instructions_1_1777344225556</developerName>
+            <developerName>instructions_2_1777344225556</developerName>
             <language>en_US</language>
-            <masterLabel>instructions_1_1777344225556</masterLabel>
+            <masterLabel>instructions_2_1777344225556</masterLabel>
             <sortOrder>3</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
             <description>If no dealers are returned:
    - Respond politely:
      &quot;Sorry, I couldn’t find any dealers for that location. Please try another city or zip code.&quot;</description>
-            <developerName>instructions_2_1777344225556</developerName>
+            <developerName>instructions_3_1777344225556</developerName>
             <language>en_US</language>
-            <masterLabel>instructions_2_1777344225556</masterLabel>
+            <masterLabel>instructions_3_1777344225556</masterLabel>
             <sortOrder>4</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
             <description>If the user has not provided a location:
    - Ask a follow-up question:
      &quot;Could you please share your city or zip code so I can find nearby dealers for you?&quot;</description>
-            <developerName>instructions_3_1777344225556</developerName>
+            <developerName>instructions_4_1777344225556</developerName>
             <language>en_US</language>
-            <masterLabel>instructions_3_1777344225556</masterLabel>
+            <masterLabel>instructions_4_1777344225556</masterLabel>
             <sortOrder>5</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
             <description>If the location is unclear or ambiguous:
    - Ask for clarification before calling the action.</description>
-            <developerName>instructions_4_1777344225556</developerName>
+            <developerName>instructions_location_unified_1</developerName>
             <language>en_US</language>
-            <masterLabel>instructions_4_1777344225556</masterLabel>
+            <masterLabel>instructions_location_unified_1</masterLabel>
             <sortOrder>6</sortOrder>
         </genAiPluginInstructions>
         <language>en_US</language>
@@ -102,13 +120,19 @@ At confirmation, lock the slot atomically to avoid collisions, create only trans
         </localActionLinks>
         <localActions>
             <fullName>Get_Dealers_By_Zip_Code_179ak000002uzB0</fullName>
-            <description>This action finds the dealer (account) records with matching zip code</description>
+            <description>This action is fired when customer provides for a zip code. The action finds all matching accounts by zip code.</description>
             <developerName>Get_Dealers_By_Zip_Code_179ak000002uzB0</developerName>
             <invocationTarget>DealersByZipService</invocationTarget>
             <invocationTargetType>apex</invocationTargetType>
             <isConfirmationRequired>false</isConfirmationRequired>
             <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
             <localDeveloperName>Get_Dealers_By_Zip_Code</localDeveloperName>
+            <mappingAttributes>
+                <label>zipCode</label>
+                <name>input_zipCode</name>
+                <parameterName>zipCode</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
             <masterLabel>Get Dealers By Zip Code</masterLabel>
             <progressIndicatorMessage>Finding dealers near you...</progressIndicatorMessage>
         </localActions>
@@ -255,10 +279,38 @@ At confirmation, lock the slot atomically to avoid collisions, create only trans
             <sortOrder>0</sortOrder>
         </genAiPluginInstructions>
         <language>en_US</language>
+        <localActionLinks>
+            <functionName>Book_Test_Drive_179ak000002uzAw</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Book_Test_Drive_179ak000002uzAw</fullName>
+            <description>Books a test drive after confirmation. Returns booking status and up to 3 alternatives on conflicts.</description>
+            <developerName>Book_Test_Drive_179ak000002uzAw</developerName>
+            <invocationTarget>TE_TestDriveBookingService</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Book_Test_Drive</localDeveloperName>
+            <mappingAttributes>
+                <label>leadId</label>
+                <name>input_leadId</name>
+                <parameterName>leadId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <mappingAttributes>
+                <label>vehicleName</label>
+                <name>input_vehicleName</name>
+                <parameterName>vehicleName</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Book Test Drive</masterLabel>
+            <progressIndicatorMessage>Booking your test drive...</progressIndicatorMessage>
+            <source>Book_Test_Drive</source>
+        </localActions>
         <localDeveloperName>Booking_Confirmation_Creation</localDeveloperName>
         <masterLabel>5_Booking Confirmation &amp; Creation</masterLabel>
         <pluginType>Topic</pluginType>
-        <scope>Your job is only to confirm details and execute booking. Do not collect new information unless something is missing. Do not create dealer/contact/vehicle/product/asset master records during booking; link existing records only.</scope>
+        <scope>Your job is only to confirm details and execute booking. Do not collect new information unless something is missing.</scope>
     </localTopics>
     <localTopics>
         <fullName>Schedule_Slot_Handling_16jak000001klEf</fullName>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Finds technician contact for dealer, checks requested time availability, and returns up to 3 nearby slot templates.</description>
+    <developerName>Lookup_Test_Drive_Slot</developerName>
+    <invocationTarget>TE_SlotLookupService</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Lookup_Test_Drive_Slot</localDeveloperName>
+    <masterLabel>Lookup Test Drive Slot</masterLabel>
+    <progressIndicatorMessage>Checking slots...</progressIndicatorMessage>
+</GenAiFunction>

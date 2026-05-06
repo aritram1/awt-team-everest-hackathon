@@ -1,0 +1,28 @@
+{
+  "required" : [ "dealerId", "requestedStartAt" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "dealerId" : {
+      "title" : "dealerId",
+      "description" : "the salesforce id of the dealer (salesforce account)",
+      "lightning:type" : "lightning__recordIdType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "durationMins" : {
+      "title" : "durationMins",
+      "description" : "description of the slow booking action",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "requestedStartAt" : {
+      "title" : "requestedStartAt",
+      "description" : "the start time or the preferred time as provided by the user",
+      "lightning:type" : "lightning__dateTimeStringType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

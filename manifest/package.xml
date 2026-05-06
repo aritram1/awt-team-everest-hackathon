@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>AF_Get_All_Dealers</members>
+		<members>AF_Get_the_Customer_Details</members>
+		<members>AF_Get_the_Vehicle_Details</members>
+		<members>PTTF_Get_Associated_Dealers</members>
+		<name>Flow</name>
+	</types>
+	<types>
 		<members>*</members>
 		<name>Bot</name>
 	</types>
@@ -11,6 +18,16 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>Account.BillingCity</members>
+		<members>Account.BillingPostalCode</members>
+		<members>Account.BillingState</members>
+		<members>Asset.AccountId</members>
+		<members>Asset.Product2Id</members>
+		<members>Asset.Status</members>
+		<members>Contact.AccountId</members>
+		<members>Contact.Title</members>
+		<members>Lead.MobilePhone</members>
+		<members>Lead.PostalCode</members>
 		<members>Slot__c.Dealer_Account__c</members>
 		<members>Slot__c.Dealer_Contact__c</members>
 		<members>Slot__c.EndAt__c</members>
@@ -34,13 +51,6 @@
 	<types>
 		<members>Slot__c</members>
 		<members>Test_Drive__c</members>
-		<members>Account</members>
-		<members>Asset</members>
-		<members>Contact</members>
-		<members>Lead</members>
-		<members>Product2</members>
-		<members>Vehicle</members>
-		<members>VehicleDefinition</members>
 		<name>CustomObject</name>
 	</types>
 	<types>
